@@ -2,8 +2,10 @@ const GRAVITY = 2000;
 const JUMP_SPEED = 700;   
 const MOVE_SPEED = 240;   
 const MAX_JUMPS = 2;          
-const FALL_GRAVITY_RATE = 2;  
-const player = { x: 80, y: 20, w: 32, h: 32, vx: 0, vy: 0, isGrounded: false, jumpsLeft: MAX_JUMPS, state: "idle", frameIndex: 0, frameTimer: 0, facing: 1 };
+const FALL_GRAVITY_RATE = 2;
+const MAX_HP =3;
+const HIT_TIME=1;  //当たってから、当たらない時間（秒）
+const player = { x: 80, y: 20, w: 32, h: 32, vx: 0, vy: 0, isGrounded: false, jumpsLeft: MAX_JUMPS, state: "idle", frameIndex: 0, frameTimer: 0, facing: 1, hp: MAX_HP, hitTimer: 0 };
 
 // コマを並べた画像（1コマ 32×32）
 const playerImg = new Image();
@@ -98,10 +100,18 @@ function updatePlayer(dt) {
     player.frameTimer = 0;
   }
 
+   // 当たらない時間（タイマーの形・続ける）：残っている間は、dt だけ減らす
+  if (player.hitTimer > 0) {
+    player.hitTimer = player.hitTimer - dt;
+  }
 }
 
 // プレイヤーを描く（★ main.js の draw から呼ばれる）
 function drawPlayer() {
+if (player.hitTimer > 0) {
+    ctx.globalAlpha = 0.4;   // 当たらない時間は、半透明で描く
+  }
+
    // 画像から1コマを切り出して描く（今は「走る」の段だけ）
   const sx = player.frameIndex * FRAME_SIZE;   // 切り出す左上の x：何コマ目か
   const sy = ANIMS[player.state].row * FRAME_SIZE;
@@ -109,5 +119,15 @@ function drawPlayer() {
   ctx.translate(player.x + player.w / 2, player.y + player.h / 2);  // 原点をキャラの中心へ移す
   ctx.scale(player.facing, 1);                                      // 左向き（-1）なら、左右を反対にする
   ctx.drawImage(playerImg, sx, sy, FRAME_SIZE, FRAME_SIZE, -player.w / 2, -player.h / 2, player.w, player.h);
-  ctx.restore();   
+
+  ctx.restore();    
+  ctx.globalAlpha = 1;       // 半透明を元に戻す
+   ctx.fillStyle = "#e8eeff";
+  ctx.fillText(
+  "vy = " + player.vy.toFixed(0) +
+  "   jumpsLeft = " + player.jumpsLeft +
+  "   hp = " + player.hp,
+  10,
+  20
+);
 }

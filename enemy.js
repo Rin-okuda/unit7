@@ -10,9 +10,12 @@ function createEnemy(x, vx,type) {
 // ② 入れる：敵をまとめて入れる配列（７-６で入れ直すので let）
 
 let enemies = [];
+function resetEnemies() {
+  enemies = [];
 enemies.push(createEnemy(200, 80,LoopJamp));
 enemies.push(createEnemy(380, -120,none));
 enemies.push(createEnemy(540, 60,LoopJamp));
+}
 
 // ③ 動かす：配列の敵を1体ずつ取り出して、同じ処理をする
 function updateEnemies(dt) {

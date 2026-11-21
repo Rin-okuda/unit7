@@ -1,5 +1,7 @@
 // 敵：作る・入れる・動かす・描く（足すものの形）
 
+const MAX_ENEMIES = 6;   // 敵は、同時にこの数まで
+
 // ① 作る：敵を1体作って返す関数（呼ぶたびに、新しい敵が1体できる）
 const none = "none";
 const LoopJamp = "LoopJamp";
@@ -10,12 +12,38 @@ function createEnemy(x, vx,type) {
 // ② 入れる：敵をまとめて入れる配列（７-６で入れ直すので let）
 
 let enemies = [];
+
+let spawnTimer = 0;   // 敵を出すタイマー
+let nextSpawn = 2;    // 次の敵を出すまでの時間（秒）
+
 function resetEnemies() {
   enemies = [];
 enemies.push(createEnemy(200, 80,LoopJamp));
 enemies.push(createEnemy(380, -120,none));
 enemies.push(createEnemy(540, 60,LoopJamp));
+
+spawnTimer = 0;
+  nextSpawn = 2;
+
 }
+
+// 敵を時間で出す（タイマーの形・くり返す）
+function spawnEnemies(dt) {
+  spawnTimer = spawnTimer + dt;
+  if (spawnTimer >= nextSpawn) {
+    if (enemies.length < MAX_ENEMIES) {
+      // 左の端か右の端か、くじで決める
+      if (Math.random() < 0.5) {
+        enemies.push(createEnemy(0, 100));                    // 左の端から、右へ
+      } else {
+        enemies.push(createEnemy(canvas.width - 32, -100));   // 右の端から、左へ
+      }
+    }
+    spawnTimer = 0;
+    nextSpawn = 1 + Math.random() * 2;   // 次は 1〜3 秒のどれか
+  }
+}
+
 
 // ③ 動かす：配列の敵を1体ずつ取り出して、同じ処理をする
 function updateEnemies(dt) {
@@ -48,7 +76,7 @@ function collideWithEnemies(prevBottom) {
       player.vy = -JUMP_SPEED / 2;    // 踏んだら、少し跳ねる
 
       score = score + 1;              // 点数を足す（★ main.js の score を書き換える）
-      
+
        } else if (aabb(player, enemy) && player.hitTimer <= 0) {
       player.hp = player.hp - 1;      // 横から当たった：HP を減らす（★ player.js の値を書き換える）
       player.hitTimer = HIT_TIME;     // しばらく当たらない

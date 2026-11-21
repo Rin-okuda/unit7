@@ -8,7 +8,7 @@ let score = 0;             // 点数
 function resetGame() {
   resetPlayer();
   resetEnemies();
- 
+   score = 0;
 }
  
 // 始める：最初の値に戻してから、プレイ中にする
@@ -40,6 +40,7 @@ function update(dt) {
   }
   const prevBottom = player.y + player.h;   // 動かす前の、プレイヤーの下の辺
   updatePlayer(dt);
+  spawnEnemies(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
 
@@ -80,7 +81,7 @@ function draw() {
   }
   drawEnemies();
   drawPlayer();
-
+  
   drawHud();
 
   if (gameState === "pause") {

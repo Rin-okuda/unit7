@@ -3,12 +3,14 @@
 
 let gameState = "title";   // ゲーム全体の状態："title"・"play"・"pause"（このあと "gameover" も足す）
 let score = 0;             // 点数
+let timeLefet=30;
 
 // ゲームを最初の値に戻す（後から足す値も、ここに足す）
 function resetGame() {
   resetPlayer();
   resetEnemies();
    score = 0;
+   timeLefet=30;
 }
  
 // 始める：最初の値に戻してから、プレイ中にする
@@ -33,7 +35,7 @@ document.addEventListener("keydown", (e) => {
 
 // タイトルとゲームオーバーでは、クリックでも始められる
 canvas.addEventListener("pointerdown", () => {
-  if (gameState === "title" || gameState === "gameover") {
+  if (gameState === "title" || gameState === "gameover"||gameState==="clear") {
     startGame();
   }
 });
@@ -50,7 +52,10 @@ function update(dt) {
   spawnEnemies(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
-
+  timeLefet=timeLefet-dt;
+if (timeLefet<=0){
+  gameState="clear";
+}
   if (player.hp <= 0) {
     gameState = "gameover";
   }

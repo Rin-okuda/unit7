@@ -3,8 +3,7 @@
 const MAX_ENEMIES = 6;   // 敵は、同時にこの数まで
 
 // ① 作る：敵を1体作って返す関数（呼ぶたびに、新しい敵が1体できる）
-const none = "none";
-const LoopJamp = "LoopJamp";
+ 
 function createEnemy(x, vx,type) {
   return { x: x, y: floor.y - 32, w: 32, h: 32, vx: vx,vy:0, alive: true,type:type };
 }
@@ -18,9 +17,9 @@ let nextSpawn = 2;    // 次の敵を出すまでの時間（秒）
 
 function resetEnemies() {
   enemies = [];
-enemies.push(createEnemy(200, 80,LoopJamp));
-enemies.push(createEnemy(380, -120,none));
-enemies.push(createEnemy(540, 60,LoopJamp));
+enemies.push(createEnemy(200, 80,"LoopJamp"));
+enemies.push(createEnemy(380, -120,"none"));
+enemies.push(createEnemy(540, 60,"LoopJamp"));
 
 spawnTimer = 0;
   nextSpawn = 2;
@@ -31,12 +30,22 @@ spawnTimer = 0;
 function spawnEnemies(dt) {
   spawnTimer = spawnTimer + dt;
   if (spawnTimer >= nextSpawn) {
+    
+
+if (Math.random() < 0.5) {
+  type = "none";
+   console.log("黄色敵が選ばれました");
+} else {
+  type = "LoopJamp";
+   console.log("青い敵が選ばれました");
+}
     if (enemies.length < MAX_ENEMIES) {
       // 左の端か右の端か、くじで決める
+      
       if (Math.random() < 0.5) {
-        enemies.push(createEnemy(0, 100));                    // 左の端から、右へ
+        enemies.push(createEnemy(0, 100,type));                    // 左の端から、右へ
       } else {
-        enemies.push(createEnemy(canvas.width - 32, -100));   // 右の端から、左へ
+        enemies.push(createEnemy(canvas.width - 32, -100,type));   // 右の端から、左へ
       }
     }
     spawnTimer = 0;
@@ -49,13 +58,15 @@ function spawnEnemies(dt) {
 function updateEnemies(dt) {
   for (const enemy of enemies) {
     enemy.x = enemy.x + enemy.vx * dt;
-    if(enemy.type===LoopJamp){
-      enemy.vy=enemy.vy+GRAVITY*dt;
-      enemy.y=enemy.y+enemy.vy*dt;}
-      if (enemy.y + enemy.h >=canvas.height ) {
-    enemy.y = floor.y-enemy.h;
+    if (enemy.type === "LoopJamp") {
+  enemy.vy += GRAVITY * dt;
+  enemy.y += enemy.vy * dt;
+
+  if (enemy.y + enemy.h >= floor.y) {
+    enemy.y = floor.y - enemy.h;
     enemy.vy = -JUMP_SPEED;
-    }
+  }
+}
     // 端を越えたら、位置を戻して、向きを反対に（５-４の跳ね返り）
     if (enemy.x < 0) {
       enemy.x = 0;
@@ -90,7 +101,7 @@ function collideWithEnemies(prevBottom) {
 function drawEnemies() {
   
   for (const enemy of enemies) {
-    if(enemy.type===LoopJamp){
+    if(enemy.type==="LoopJamp"){
   ctx.fillStyle = "#6b97ff";}
   else{
     ctx.fillStyle = "#f2ff00";

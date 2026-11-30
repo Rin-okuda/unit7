@@ -1,6 +1,6 @@
 const GRAVITY = 2000;   
 const JUMP_SPEED = 700;   
-const MOVE_SPEED = 240;   
+const MOVE_SPEED = 210;   
 const MAX_JUMPS = 2;          
 const FALL_GRAVITY_RATE = 2;
 const MAX_HP =3;

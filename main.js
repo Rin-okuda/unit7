@@ -9,6 +9,7 @@ let timeLefet=30;
 function resetGame() {
   resetPlayer();
   resetEnemies();
+   resetBars();               // ９-５
    score = 0;
    timeLefet=30;
 }
@@ -52,6 +53,8 @@ function update(dt) {
   spawnEnemies(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
+   updateBars(dt);           // ９-５
+    collideWithBars();        // ９-５
   timeLefet=timeLefet-dt;
 if (timeLefet<=0){
   gameState="clear";
@@ -95,6 +98,7 @@ function draw() {
     return;                 // タイトルでは、敵とプレイヤーは描かない
   }
   drawEnemies();
+   drawBars();               // ９-５
   drawPlayer();
   
   drawHud();

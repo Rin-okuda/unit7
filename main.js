@@ -52,6 +52,7 @@ function update(dt) {
   updatePlayer(dt);
   spawnEnemies(dt);
   updateEnemies(dt);
+  updatecoin(dt);
   collideWithEnemies(prevBottom);
    updateBars(dt);           // ９-５
     collideWithBars();        // ９-５
@@ -98,6 +99,7 @@ function draw() {
     return;                 // タイトルでは、敵とプレイヤーは描かない
   }
   drawEnemies();
+  drawcoin();         　　　　//9-A
    drawBars();               // ９-５
   drawPlayer();
    drawCannon();             // ９-６

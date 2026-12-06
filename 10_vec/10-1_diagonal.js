@@ -20,12 +20,12 @@ function update(dt) {
   // 向き（dx, dy）の長さ len を出す（Math.hypot）
  const len =Math.hypot(dx,dy);
   // もし len が 0 より大きければ
- 
+ if(len>0){
     // dx を len で割る
  dx=dx/len;
     // dy を len で割る
   dy=dy/len;  
- 
+ }
   // 向き × 速さ ＝ 速さのベクトル
   dot.vx = dx * SPEED;
   dot.vy = dy * SPEED;

@@ -1,8 +1,10 @@
-// ファイアバー：作る・入れる・動かす・描く（足すものの形）
-
+// ファイアバー：作る・入れる・動かす・描く（足すものの形）　　　　　　　　
 // 持つもの：createBar.Bars.resetBars
+　　　　　　　//線（長さや速さ）
 // 毎回どう変えるか：updateBars.collideWithBars
+              // 角度で線の向きを変える
 // どう描くか：balls0f.drawBars
+　　　　　　　　//角度の場所に線を書く（90度でずらす）
 
 const BALL_COUNT = 5;    // 1本の火の玉の数
 const BALL_GAP = 20;     // 火の玉の間（px）

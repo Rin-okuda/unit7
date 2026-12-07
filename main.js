@@ -10,6 +10,7 @@ function resetGame() {
   resetPlayer();
   resetEnemies();
    resetBars();               // ９-５
+    resetBullets();            // １０-５
    score = 0;
    timeLefet=30;
 }
@@ -55,6 +56,8 @@ function update(dt) {
   updatecoin(dt);
   collideWithEnemies(prevBottom);
    updateBars(dt);           // ９-５
+   updateBullets(dt);        // １０-５
+    collideBullets();         // １０-５
     collideWithBars();        // ９-５
   timeLefet=timeLefet-dt;
 if (timeLefet<=0){
@@ -103,6 +106,7 @@ function draw() {
    drawBars();               // ９-５
   drawPlayer();
    drawCannon();             // ９-６
+   drawBullets();            // １０-５
   drawHud();
 
   if (gameState === "pause") {

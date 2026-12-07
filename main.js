@@ -10,7 +10,8 @@ function resetGame() {
   resetPlayer();
   resetEnemies();
    resetBars();               // ９-５
-    resetBullets();            // １０-５
+   resetBullets();            // １０-５
+   resetChasers();            // １０-６
    score = 0;
    timeLefet=30;
 }
@@ -56,9 +57,10 @@ function update(dt) {
   updatecoin(dt);
   collideWithEnemies(prevBottom);
    updateBars(dt);           // ９-５
-   updateBullets(dt);        // １０-５
-    collideBullets();         // １０-５
     collideWithBars();        // ９-５
+    updateBullets(dt);        // １０-５
+     updateChasers(dt);        // １０-６
+      collideWithChasers();     // １０-６
   timeLefet=timeLefet-dt;
 if (timeLefet<=0){
   gameState="clear";
@@ -104,6 +106,7 @@ function draw() {
   drawEnemies();
   drawcoin();         　　　　//9-A
    drawBars();               // ９-５
+   drawChasers();            // １０-６
   drawPlayer();
    drawCannon();             // ９-６
    drawBullets();            // １０-５

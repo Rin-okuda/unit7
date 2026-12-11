@@ -12,6 +12,7 @@ function resetGame() {
    resetBars();               // ９-５
    resetBullets();            // １０-５
    resetChasers();            // １０-６
+   resetEffects();
    score = 0;
    timeLefet=30;
 }
@@ -58,7 +59,9 @@ function update(dt) {
   collideWithEnemies(prevBottom);
    updateBars(dt);           // ９-５
     collideWithBars();        // ９-５
-    updateBullets(dt);        // １０-５
+    updateBullets(dt);
+    collideBullets();        // １０-５
+    updateEffects(dt);
      updateChasers(dt);        // １０-６
       collideWithChasers();     // １０-６
   timeLefet=timeLefet-dt;
@@ -109,6 +112,7 @@ function draw() {
    drawChasers();            // １０-６
   drawPlayer();
    drawCannon();             // ９-６
+   drawEffects();
    drawBullets();            // １０-５
   drawHud();
 

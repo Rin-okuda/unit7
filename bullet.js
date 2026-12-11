@@ -7,6 +7,7 @@
 const BULLET_SPEED = 500;     // 弾の速さ（px/秒）
 const BULLET_SIZE = 8;
 const SHOOT_TIME = 0.25;      // 次に撃てるまでの時間（秒）
+const BULLET_GRAVITY = 500; // 弾にかかる重力（px/秒²）
 
 // ① 作る：中心の位置と、向き（角度）から弾を作る
 function createBullet(cx, cy, angle) {
@@ -57,11 +58,18 @@ function updateBullets(dt) {
     shootTimer = shootTimer - dt;
   }
   for (const b of bullets) {
+    b.vy+=BULLET_GRAVITY*dt;
     b.x = b.x + b.vx * dt;
     b.y = b.y + b.vy * dt;
     if (b.x < -20 || b.x > canvas.width + 20 || b.y < -20 || b.y > canvas.height + 20) {
       b.alive = false;   // 画面の外
     }
+
+// 床に当たったら弾を消す
+    if (b.y + b.h >= floor.y) {
+      b.alive = false;
+    }
+
   }
   bullets = bullets.filter((b) => b.alive);
 }
@@ -73,6 +81,13 @@ function collideBullets() {
       if (b.alive && enemy.alive && aabb(b, enemy)) {
         b.alive = false;
         enemy.alive = false;     // ★ enemy.js の敵を書き換える
+
+ // 敵の中心でエフェクトを発生させる
+  createEffect(
+    enemy.x + enemy.w / 2,
+    enemy.y + enemy.h / 2
+  );
+
         score = score + 1;       // ★ main.js の値を書き換える
       }
     }
@@ -87,6 +102,9 @@ function drawBullets() {
   for (const b of bullets) {
     ctx.fillRect(b.x, b.y, b.w, b.h);
   }
+  
   ctx.fillStyle = "#e8eeff";
   ctx.fillText("弾 = " + bullets.length, 10, 60);
+
+  
 }

@@ -72,9 +72,8 @@ function updateEnemies(dt) {
       enemy.x = 0;
       enemy.vx = -enemy.vx;
     }
-    if (enemy.x + enemy.w > canvas.width) {
-      enemy.x = canvas.width - enemy.w;
-      enemy.vx = -enemy.vx;
+    if (enemy.x + enemy.w > STAGE_W) {      // ステージの右の端（１１-５）
+      enemy.x = STAGE_W - enemy.w;
     }
   }
 }

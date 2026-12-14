@@ -131,6 +131,8 @@ function draw() {
 
    ctx.restore();                     // ずらすのをやめる（ここから下は画面の位置）
 
-  
+  ctx.fillStyle = "#e8eeff";
+  ctx.font = "14px monospace";
+  ctx.fillText("x = " + player.x.toFixed(0) + "   y = " + player.y.toFixed(0) + "   camera.x = " + camera.x.toFixed(0), 10, 20);
 }
 

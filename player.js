@@ -3,7 +3,7 @@ const JUMP_SPEED = 700;
 const MOVE_SPEED = 210;   
 const MAX_JUMPS = 2;          
 const FALL_GRAVITY_RATE = 2;
-const MAX_HP =3;
+const MAX_HP =10;
 const HIT_TIME=1;  //当たってから、当たらない時間（秒）
 const player = { x: 80, y: 20, w: 32, h: 32, vx: 0, vy: 0, isGrounded: false, jumpsLeft: MAX_JUMPS, state: "idle", frameIndex: 0, frameTimer: 0, facing: 1, hp: MAX_HP, hitTimer: 0,aim:0 };
 

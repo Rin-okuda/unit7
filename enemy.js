@@ -34,10 +34,12 @@ function spawnEnemies(dt) {
 
 if (Math.random() < 0.5) {
   type = "none";
+   enemies.push(createEnemy(camera.x, 100));   
    console.log("黄色敵が選ばれました");
 } else {
   type = "LoopJamp";
-   console.log("青い敵が選ばれました");
+   enemies.push(createEnemy(camera.x + canvas.width - 32, -100)); // 画面の右の端から、左へ（１１-５）
+       console.log("青い敵が選ばれました");
 }
     if (enemies.length < MAX_ENEMIES) {
       // 左の端か右の端か、くじで決める

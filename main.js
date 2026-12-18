@@ -20,8 +20,9 @@ function resetGame() {
 // 始める：最初の値に戻してから、プレイ中にする
 function startGame() {
   resetGame();
-  gameState = "play";
-}
+   gameState = "play";
+  
+ }
 
 // ゲーム全体のキーボードイベント処理
 document.addEventListener("keydown", (e) => {
@@ -86,6 +87,13 @@ function drawMessage(text, sub) {
   ctx.font = "14px monospace";
 }
 
+function drawControls() {
+  ctx.fillStyle = "#e8eeff";
+  ctx.textAlign = "center";
+  ctx.font = "20px sans-serif";   // 中くらいの大きさ
+  ctx.fillText("A・D：左右移動　W：ジャンプ　S：弾発射", canvas.width / 2, canvas.height - 20);
+  ctx.textAlign = "left";         // 元に戻す
+}
 // 点数と HP（HUD）
 function drawHud() {
   ctx.fillStyle = "#e8eeff";
@@ -123,7 +131,9 @@ function draw() {
   drawHud();
   
 
-  
+  if(gameState==="play"){
+    drawControls();
+  }
 
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");

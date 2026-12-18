@@ -20,7 +20,7 @@ function resetEnemies() {
   // 0〜9マス：敵なし
 
   // 10〜19マス：敵2体
-enemies.push(createEnemy(12 * TILE, 80, "LoopJamp",
+enemies.push(createEnemy(12 * TILE, 80, "none",
     10 * TILE, 20 * TILE));
 enemies.push(createEnemy(17 * TILE, -80, "none",
     10 * TILE, 20 * TILE));
@@ -30,8 +30,7 @@ enemies.push(createEnemy(22 * TILE, 80, "LoopJamp",
     20 * TILE, 30 * TILE));
 enemies.push(createEnemy(25 * TILE, -100, "none",
     20 * TILE, 30 * TILE));
-enemies.push(createEnemy(28 * TILE, 60, "LoopJamp",
-    20 * TILE, 30 * TILE));
+
 
   // 30〜39マス：敵3体
 enemies.push(createEnemy(32 * TILE, 100, "none",
@@ -40,7 +39,8 @@ enemies.push(createEnemy(35 * TILE, -100, "LoopJamp",
     30 * TILE, 40 * TILE));
 enemies.push(createEnemy(38 * TILE, 120, "LoopJamp",
     30 * TILE, 40 * TILE));
-
+   
+ 
   spawnTimer = 0;
   nextSpawn = 2;
 }

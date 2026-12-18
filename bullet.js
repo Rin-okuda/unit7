@@ -46,8 +46,9 @@ function shoot() {
 }
 
 // プレイ中にクリックしたら撃つ
-canvas.addEventListener("pointerdown", () => {
-  if (gameState === "play") {
+// Sキーで弾を撃つ
+document.addEventListener("keydown", (e) => {
+  if (e.code === "KeyS" && gameState === "play") {
     shoot();
   }
 });

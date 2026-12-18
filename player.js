@@ -1,5 +1,5 @@
 const GRAVITY = 2000;   
-const JUMP_SPEED = 700;   
+const JUMP_SPEED = 580;   
 const MOVE_SPEED = 210;   
 const MAX_JUMPS = 2;          
 const FALL_GRAVITY_RATE = 2;
@@ -45,7 +45,7 @@ const STATE_COLORS = { idle: "#7ef5e1", run: "#6dd3ff", jump: "#ffd166", fall: "
 const keys = {};
 document.addEventListener("keydown", (e) => {
   keys[e.code] = true;
-  if (e.code === "Space" && player.jumpsLeft > 0) {
+  if (e.code === "KeyW" && player.jumpsLeft > 0) {
     player.vy = -JUMP_SPEED;
     player.jumpsLeft = player.jumpsLeft - 1;
   }
@@ -104,10 +104,10 @@ function decideState() {
 function updatePlayer(dt) {
   // 横の速さをキーで決める → 速さが位置を変える（５-４と同じ形）
   player.vx = 0;
-  if (keys["ArrowRight"]) {
+  if (keys["KeyD"]) {
     player.vx = MOVE_SPEED;
   }
-  if (keys["ArrowLeft"]) {
+  if (keys["KeyA"]) {
     player.vx = -MOVE_SPEED;
   }
   player.x = player.x + player.vx * dt;

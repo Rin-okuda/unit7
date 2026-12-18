@@ -1,7 +1,7 @@
 // 近づくと追いかけてくる敵：作る・入れる・動かす・描く（１０-６）
 
-const CHASE_SPEED = 90;    // 追いかける速さ（px/秒）
-const SIGHT = 160;         // 見える範囲（この距離より近いと気づく）
+const CHASE_SPEED = 130;    // 追いかける速さ（px/秒）
+const SIGHT = 120;         // 見える範囲（この距離より近いと気づく）
 const CHASER_SIZE = 28;
 
 // ① 作る：はじめにいる所（中心）
@@ -15,8 +15,19 @@ let chasers = [];
 // 最初の値（★ main.js の resetGame から呼ばれる）
 function resetChasers() {
   chasers = [];
-  chasers.push(createChaser(25 * TILE, 200));
-   chasers.push(createChaser(45 * TILE, 200));
+    // 中級エリア：15〜29
+  chasers.push(createChaser(18 * TILE, 60));
+  chasers.push(createChaser(23 * TILE, 90));
+  chasers.push(createChaser(28 * TILE, 60));
+
+  // 上級エリア：30〜44
+  chasers.push(createChaser(33 * TILE, 90));
+  chasers.push(createChaser(38 * TILE, 60));
+  chasers.push(createChaser(43 * TILE, 90));
+
+  // 最上級エリア：45〜59
+  chasers.push(createChaser(48 * TILE, 60));
+  chasers.push(createChaser(54 * TILE, 90));
 }
 
 // ③ 動かす：プレイヤーまでの距離が見える範囲より近ければ、プレイヤーの方へ進む

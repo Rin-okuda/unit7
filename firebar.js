@@ -21,7 +21,7 @@ let bars = [];
 // 最初の値（★ main.js の resetGame から呼ばれる）
 function resetBars() {
   bars = [];
-  bars.push(createBar(320, 190, 1.5));
+   bars.push(createBar(35 * TILE, 190, 1.5));
   
 }
 

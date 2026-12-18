@@ -166,16 +166,8 @@ if (player.hitTimer > 0) {
   ctx.drawImage(playerImg, sx, sy, FRAME_SIZE, FRAME_SIZE, -player.w / 2, -player.h / 2, player.w, player.h);
 
   ctx.restore();    
-  ctx.globalAlpha = 1;       // 半透明を元に戻す
-   ctx.fillStyle = "#e8eeff";
-  ctx.fillText(
-  "vy = " + player.vy.toFixed(0) +
-  "   jumpsLeft = " + player.jumpsLeft +
-  "   hp = " + player.hp,
-  10,
-  20
-);
- ctx.fillText("aim = " + Math.round(player.aim * 180 / Math.PI), 10, 80);   // 照準の向き（度）（９-６）
+  
+ 
 }
 
 // 砲身を描く：照準の向きに回して描く（９-６）（★ main.js の draw から呼ばれる）

@@ -54,7 +54,7 @@ function update(dt) {
   const prevBottom = player.y + player.h;   // 動かす前の、プレイヤーの下の辺
   updatePlayer(dt);
     updateCamera();           // １１-５
-  spawnEnemies(dt);
+  //spawnEnemies(dt);
   updateEnemies(dt);
   updatecoin(dt);
   collideWithEnemies(prevBottom);
@@ -117,7 +117,7 @@ function draw() {
  
   if (gameState === "title") {
     drawMessage("my game", "Enter かクリックで始める");
-    drawAim();
+    
     return;
   }
   drawHud();
@@ -142,7 +142,7 @@ function draw() {
     // gameState を "clear" にする
     gameState = "clear";
   }
-  drawAim();    // いちばん最後
+  
 
 }
 

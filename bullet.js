@@ -103,8 +103,6 @@ function drawBullets() {
     ctx.fillRect(b.x, b.y, b.w, b.h);
   }
   
-  ctx.fillStyle = "#e8eeff";
-  ctx.fillText("弾 = " + bullets.length, 10, 60);
-
+ 
   
 }

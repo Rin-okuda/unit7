@@ -15,7 +15,8 @@ let chasers = [];
 // 最初の値（★ main.js の resetGame から呼ばれる）
 function resetChasers() {
   chasers = [];
-  chasers.push(createChaser(560, 200));
+  chasers.push(createChaser(25 * TILE, 200));
+   chasers.push(createChaser(45 * TILE, 200));
 }
 
 // ③ 動かす：プレイヤーまでの距離が見える範囲より近ければ、プレイヤーの方へ進む
